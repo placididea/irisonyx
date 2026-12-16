@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void mod_cycle() {
-    int acc = 0;
-    for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
-    (void)acc;
-}
-
 void pick_max() {
     int a = 17, b = 42, c = 8;
     int m = a;
@@ -47,7 +41,6 @@ extern "C" void brisk_grove();
 extern "C" void sable_willow();
 
 int main() {
-    mod_cycle();
     pick_max();
     vector_reverse();
     shift_right();
@@ -56,6 +49,7 @@ int main() {
     sable_vale();
     brisk_grove();
     sable_willow();
+    return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
