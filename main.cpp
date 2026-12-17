@@ -9,16 +9,6 @@ void pick_max() {
     (void)m;
 }
 
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 void shift_right() {
     unsigned int n = 256u;
     unsigned int shifted = n >> 3;
@@ -42,13 +32,13 @@ extern "C" void sable_willow();
 
 int main() {
     pick_max();
-    vector_reverse();
     shift_right();
     parity_count();
     placid_fjord();
     sable_vale();
     brisk_grove();
     sable_willow();
+    return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
