@@ -34,6 +34,35 @@ void vector_reverse() {
     (void)rev;
 }
 
+void make_change_min_coins_dp() {
+    std::vector<int> denominations = {1, 3, 4, 7};
+    int target = 29;
+    const int unreachable = 1000;
+    std::vector<int> best(static_cast<std::size_t>(target + 1), unreachable);
+    best[0] = 0;
+    for (int value = 1; value <= target; ++value) {
+        for (int coin : denominations) {
+            if (coin <= value && best[value - coin] + 1 < best[value]) best[value] = best[value - coin] + 1;
+        }
+    }
+    int result = best[target];
+    (void)result;
+}
+
+void excel_column_title_conversion() {
+    int column = 701;
+    std::string title;
+    while (column > 0) {
+        --column;
+        title.insert(title.begin(), static_cast<char>('A' + column % 26));
+        column /= 26;
+    }
+    int back = 0;
+    for (char c : title) back = back * 26 + (c - 'A' + 1);
+    (void)title;
+    (void)back;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -45,10 +74,13 @@ int main() {
     char_frequency();
     pick_max();
     vector_reverse();
+    make_change_min_coins_dp();
+    excel_column_title_conversion();
     placid_fjord();
     sable_vale();
     brisk_grove();
     sable_willow();
+    return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
