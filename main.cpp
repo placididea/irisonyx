@@ -13,15 +13,6 @@ void mod_cycle() {
     (void)acc;
 }
 
-void char_frequency() {
-    std::string text = "banana";
-    int count = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        if (text[i] == 'a') count += 1;
-    }
-    (void)count;
-}
-
 void pick_max() {
     int a = 17, b = 42, c = 8;
     int m = a;
@@ -49,13 +40,13 @@ extern "C" void sable_willow();
 int main() {
     shift_right();
     mod_cycle();
-    char_frequency();
     pick_max();
     vector_reverse();
     placid_fjord();
     sable_vale();
     brisk_grove();
     sable_willow();
+    return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
