@@ -7,28 +7,12 @@ void shift_right() {
     (void)shifted;
 }
 
-void mod_cycle() {
-    int acc = 0;
-    for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
-    (void)acc;
-}
-
 void pick_max() {
     int a = 17, b = 42, c = 8;
     int m = a;
     if (b > m) m = b;
     if (c > m) m = c;
     (void)m;
-}
-
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
 }
 
 extern "C" int cobalt_summit();
@@ -39,13 +23,12 @@ extern "C" void sable_willow();
 
 int main() {
     shift_right();
-    mod_cycle();
     pick_max();
-    vector_reverse();
     placid_fjord();
     sable_vale();
     brisk_grove();
     sable_willow();
+    return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
     return cobalt_summit();
