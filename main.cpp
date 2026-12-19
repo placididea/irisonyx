@@ -63,6 +63,44 @@ void excel_column_title_conversion() {
     (void)back;
 }
 
+void cocktail_shaker_sort() {
+    std::vector<int> v = {12, 3, 19, 7, 1, 15, 9, 4, 11};
+    std::size_t left = 0, right = v.size() - 1;
+    int rounds = 0;
+    while (left < right) {
+        for (std::size_t i = left; i < right; ++i)
+            if (v[i] > v[i + 1]) { int t = v[i]; v[i] = v[i + 1]; v[i + 1] = t; }
+        --right;
+        for (std::size_t i = right; i > left; --i)
+            if (v[i - 1] > v[i]) { int t = v[i]; v[i] = v[i - 1]; v[i - 1] = t; }
+        ++left;
+        ++rounds;
+    }
+    long weighted = 0;
+    for (std::size_t i = 0; i < v.size(); ++i) weighted += static_cast<long>(v[i]) * static_cast<long>(i * i);
+    (void)rounds;
+    (void)weighted;
+}
+
+void parse_decimal_string_to_int() {
+    std::string text = "   -42017abc";
+    std::size_t i = 0;
+    while (i < text.size() && text[i] == ' ') ++i;
+    int sign = 1;
+    if (i < text.size() && (text[i] == '+' || text[i] == '-')) {
+        if (text[i] == '-') sign = -1;
+        ++i;
+    }
+    long long result = 0;
+    while (i < text.size() && text[i] >= '0' && text[i] <= '9') {
+        result = result * 10 + (text[i] - '0');
+        if (result > 2147483647LL) { result = 2147483647LL; break; }
+        ++i;
+    }
+    long long signed_result = sign * result;
+    (void)signed_result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -76,20 +114,11 @@ int main() {
     vector_reverse();
     make_change_min_coins_dp();
     excel_column_title_conversion();
+    cocktail_shaker_sort();
+    parse_decimal_string_to_int();
     placid_fjord();
     sable_vale();
     brisk_grove();
     sable_willow();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
-    return cobalt_summit();
     return cobalt_summit();
 }
