@@ -101,6 +101,42 @@ void parse_decimal_string_to_int() {
     (void)signed_result;
 }
 
+void encode_second_difference() {
+    std::vector<int> samples = {3, 5, 8, 12, 17, 23};
+    std::vector<int> first_diff;
+    for (std::size_t i = 1; i < samples.size(); ++i) {
+        first_diff.push_back(samples[i] - samples[i - 1]);
+    }
+    std::vector<int> second_diff;
+    for (std::size_t i = 1; i < first_diff.size(); ++i) {
+        second_diff.push_back(first_diff[i] - first_diff[i - 1]);
+    }
+    int sum = 0;
+    for (int d : second_diff) sum += d < 0 ? -d : d;
+    int result = sum * 100 + static_cast<int>(second_diff.size());
+    (void)result;
+}
+
+void longest_common_substring_dp() {
+    std::string a = "abcdefxyz", b = "zabcxdefy";
+    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
+    int best = 0;
+    std::size_t end_pos = 0;
+    for (std::size_t i = 1; i <= a.size(); ++i) {
+        for (std::size_t j = 1; j <= b.size(); ++j) {
+            if (a[i - 1] == b[j - 1]) {
+                cur[j] = prev[j - 1] + 1;
+                if (cur[j] > best) { best = cur[j]; end_pos = i; }
+            } else {
+                cur[j] = 0;
+            }
+        }
+        prev = cur;
+    }
+    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
+    (void)common;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -116,6 +152,8 @@ int main() {
     excel_column_title_conversion();
     cocktail_shaker_sort();
     parse_decimal_string_to_int();
+    encode_second_difference();
+    longest_common_substring_dp();
     placid_fjord();
     sable_vale();
     brisk_grove();
