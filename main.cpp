@@ -117,6 +117,45 @@ void encode_second_difference() {
     (void)result;
 }
 
+void longest_common_substring_dp() {
+    std::string a = "abcdefxyz", b = "zabcxdefy";
+    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
+    int best = 0;
+    std::size_t end_pos = 0;
+    for (std::size_t i = 1; i <= a.size(); ++i) {
+        for (std::size_t j = 1; j <= b.size(); ++j) {
+            if (a[i - 1] == b[j - 1]) {
+                cur[j] = prev[j - 1] + 1;
+                if (cur[j] > best) { best = cur[j]; end_pos = i; }
+            } else {
+                cur[j] = 0;
+            }
+        }
+        prev = cur;
+    }
+    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
+    (void)common;
+}
+
+void append_luhn_check_digit() {
+    std::string payload = "7992739871";
+    int sum = 0;
+    bool double_digit = true;
+    for (std::size_t i = payload.size(); i > 0; --i) {
+        int digit = payload[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    int check_digit = (10 - sum % 10) % 10;
+    payload += static_cast<char>('0' + check_digit);
+    int result = check_digit * 100 + static_cast<int>(payload.size());
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -133,6 +172,8 @@ int main() {
     cocktail_shaker_sort();
     parse_decimal_string_to_int();
     encode_second_difference();
+    longest_common_substring_dp();
+    append_luhn_check_digit();
     placid_fjord();
     sable_vale();
     brisk_grove();
