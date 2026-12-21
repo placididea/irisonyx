@@ -186,6 +186,35 @@ void build_pascal_triangle_row() {
     (void)result;
 }
 
+void count_words_in_sentence() {
+    std::string sentence = "Pack my box with five dozen liquor jugs";
+    int words = 0;
+    bool inside = false;
+    for (char c : sentence) {
+        bool is_space = (c == ' ' || c == '\t');
+        if (!is_space && !inside) ++words;
+        inside = !is_space;
+    }
+    double avg_len = words > 0 ? static_cast<double>(sentence.size() - static_cast<std::size_t>(words - 1)) / words : 0.0;
+    (void)avg_len;
+    (void)words;
+}
+
+void multiply_sparse_csr_vector() {
+    std::vector<int> row_ptr = {0, 2, 3, 5, 6};
+    std::vector<int> col_idx = {0, 2, 1, 0, 3, 2};
+    std::vector<long long> values = {3, 1, 4, -2, 6, 5};
+    std::vector<long long> x = {2, -1, 3, 1};
+    long long checksum = 0;
+    for (std::size_t r = 0; r + 1 < row_ptr.size(); ++r) {
+        long long acc = 0;
+        for (int k = row_ptr[r]; k < row_ptr[r + 1]; ++k) acc += values[k] * x[col_idx[k]];
+        checksum += acc * acc;
+    }
+    long long result = checksum;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -206,6 +235,8 @@ int main() {
     append_luhn_check_digit();
     iterate_kaprekar_routine();
     build_pascal_triangle_row();
+    count_words_in_sentence();
+    multiply_sparse_csr_vector();
     placid_fjord();
     sable_vale();
     brisk_grove();
