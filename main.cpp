@@ -156,6 +156,36 @@ void append_luhn_check_digit() {
     (void)result;
 }
 
+void iterate_kaprekar_routine() {
+    int n = 3524;
+    int steps = 0;
+    while (n != 6174 && n != 0 && steps < 10) {
+        int digits[4] = {0, 0, 0, 0};
+        for (int i = 0, t = n; i < 4; ++i, t /= 10) digits[i] = t % 10;
+        for (int i = 0; i < 4; ++i)
+            for (int j = i + 1; j < 4; ++j)
+                if (digits[j] > digits[i]) { int tmp = digits[i]; digits[i] = digits[j]; digits[j] = tmp; }
+        int desc = 0, asc = 0;
+        for (int i = 0; i < 4; ++i) { desc = desc * 10 + digits[i]; asc = asc * 10 + digits[3 - i]; }
+        n = desc - asc;
+        ++steps;
+    }
+    (void)steps;
+}
+
+void build_pascal_triangle_row() {
+    const int row_index = 12;
+    std::vector<long long> row(1, 1);
+    for (int r = 1; r <= row_index; ++r) {
+        row.push_back(1);
+        for (std::size_t i = row.size() - 2; i > 0; --i) row[i] += row[i - 1];
+    }
+    long long largest = 0;
+    for (long long v : row) if (v > largest) largest = v;
+    long long result = largest;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -174,6 +204,8 @@ int main() {
     encode_second_difference();
     longest_common_substring_dp();
     append_luhn_check_digit();
+    iterate_kaprekar_routine();
+    build_pascal_triangle_row();
     placid_fjord();
     sable_vale();
     brisk_grove();
