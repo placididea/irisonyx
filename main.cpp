@@ -215,6 +215,29 @@ void multiply_sparse_csr_vector() {
     (void)result;
 }
 
+void compute_lcm_of_range() {
+    long long lcm = 1;
+    for (long long k = 1; k <= 20; ++k) {
+        long long a = lcm, b = k;
+        while (b != 0) { long long t = a % b; a = b; b = t; }
+        lcm = lcm / a * k;
+    }
+    (void)lcm;
+}
+
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -237,6 +260,8 @@ int main() {
     build_pascal_triangle_row();
     count_words_in_sentence();
     multiply_sparse_csr_vector();
+    compute_lcm_of_range();
+    check_lower_triangular_matrix();
     placid_fjord();
     sable_vale();
     brisk_grove();
