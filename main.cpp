@@ -117,26 +117,6 @@ void encode_second_difference() {
     (void)result;
 }
 
-void longest_common_substring_dp() {
-    std::string a = "abcdefxyz", b = "zabcxdefy";
-    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
-    int best = 0;
-    std::size_t end_pos = 0;
-    for (std::size_t i = 1; i <= a.size(); ++i) {
-        for (std::size_t j = 1; j <= b.size(); ++j) {
-            if (a[i - 1] == b[j - 1]) {
-                cur[j] = prev[j - 1] + 1;
-                if (cur[j] > best) { best = cur[j]; end_pos = i; }
-            } else {
-                cur[j] = 0;
-            }
-        }
-        prev = cur;
-    }
-    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
-    (void)common;
-}
-
 void append_luhn_check_digit() {
     std::string payload = "7992739871";
     int sum = 0;
@@ -215,16 +195,6 @@ void multiply_sparse_csr_vector() {
     (void)result;
 }
 
-void compute_lcm_of_range() {
-    long long lcm = 1;
-    for (long long k = 1; k <= 20; ++k) {
-        long long a = lcm, b = k;
-        while (b != 0) { long long t = a % b; a = b; b = t; }
-        lcm = lcm / a * k;
-    }
-    (void)lcm;
-}
-
 void check_lower_triangular_matrix() {
     std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
     int violations = 0;
@@ -254,13 +224,11 @@ int main() {
     cocktail_shaker_sort();
     parse_decimal_string_to_int();
     encode_second_difference();
-    longest_common_substring_dp();
     append_luhn_check_digit();
     iterate_kaprekar_routine();
     build_pascal_triangle_row();
     count_words_in_sentence();
     multiply_sparse_csr_vector();
-    compute_lcm_of_range();
     check_lower_triangular_matrix();
     placid_fjord();
     sable_vale();
