@@ -228,6 +228,35 @@ void longest_common_substring_dp() {
     (void)common;
 }
 
+void compute_lcm_of_range() {
+    long long lcm = 1;
+    for (long long k = 1; k <= 20; ++k) {
+        long long a = lcm, b = k;
+        while (b != 0) { long long t = a % b; a = b; b = t; }
+        lcm = lcm / a * k;
+    }
+    (void)lcm;
+}
+
+void compute_luhn_mod10_sum_digits() {
+    std::vector<std::string> cards = {"4539578763621486", "6011000990139424", "1234567812345678"};
+    int accepted = 0;
+    for (const std::string& card : cards) {
+        int sum = 0;
+        for (std::size_t i = 0; i < card.size(); ++i) {
+            int digit = card[card.size() - 1 - i] - '0';
+            if (i % 2 == 1) {
+                digit *= 2;
+                digit = digit / 10 + digit % 10;
+            }
+            sum += digit;
+        }
+        accepted += sum % 10 == 0 ? 1 : 0;
+    }
+    int result = accepted;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -251,6 +280,8 @@ int main() {
     check_lower_triangular_matrix();
     excel_column_title_conversion();
     longest_common_substring_dp();
+    compute_lcm_of_range();
+    compute_luhn_mod10_sum_digits();
     placid_fjord();
     sable_vale();
     brisk_grove();
