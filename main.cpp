@@ -194,6 +194,40 @@ void check_lower_triangular_matrix() {
     (void)result;
 }
 
+void excel_column_title_conversion() {
+    int column = 701;
+    std::string title;
+    while (column > 0) {
+        --column;
+        title.insert(title.begin(), static_cast<char>('A' + column % 26));
+        column /= 26;
+    }
+    int back = 0;
+    for (char c : title) back = back * 26 + (c - 'A' + 1);
+    (void)title;
+    (void)back;
+}
+
+void longest_common_substring_dp() {
+    std::string a = "abcdefxyz", b = "zabcxdefy";
+    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
+    int best = 0;
+    std::size_t end_pos = 0;
+    for (std::size_t i = 1; i <= a.size(); ++i) {
+        for (std::size_t j = 1; j <= b.size(); ++j) {
+            if (a[i - 1] == b[j - 1]) {
+                cur[j] = prev[j - 1] + 1;
+                if (cur[j] > best) { best = cur[j]; end_pos = i; }
+            } else {
+                cur[j] = 0;
+            }
+        }
+        prev = cur;
+    }
+    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
+    (void)common;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -215,6 +249,8 @@ int main() {
     count_words_in_sentence();
     multiply_sparse_csr_vector();
     check_lower_triangular_matrix();
+    excel_column_title_conversion();
+    longest_common_substring_dp();
     placid_fjord();
     sable_vale();
     brisk_grove();
