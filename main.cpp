@@ -49,20 +49,6 @@ void make_change_min_coins_dp() {
     (void)result;
 }
 
-void excel_column_title_conversion() {
-    int column = 701;
-    std::string title;
-    while (column > 0) {
-        --column;
-        title.insert(title.begin(), static_cast<char>('A' + column % 26));
-        column /= 26;
-    }
-    int back = 0;
-    for (char c : title) back = back * 26 + (c - 'A' + 1);
-    (void)title;
-    (void)back;
-}
-
 void cocktail_shaker_sort() {
     std::vector<int> v = {12, 3, 19, 7, 1, 15, 9, 4, 11};
     std::size_t left = 0, right = v.size() - 1;
@@ -220,7 +206,6 @@ int main() {
     pick_max();
     vector_reverse();
     make_change_min_coins_dp();
-    excel_column_title_conversion();
     cocktail_shaker_sort();
     parse_decimal_string_to_int();
     encode_second_difference();
