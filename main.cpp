@@ -257,6 +257,37 @@ void compute_lcm_of_range() {
     (void)lcm;
 }
 
+void shift_letters_cumulative() {
+    std::string s = "abc";
+    std::vector<int> shifts = {3, 5, 9};
+    long long suffix = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        if (i - 1 < shifts.size()) suffix += shifts[i - 1];
+        int offset = static_cast<int>(suffix % 26);
+        s[i - 1] = static_cast<char>('a' + (s[i - 1] - 'a' + offset) % 26);
+    }
+    (void)s;
+}
+
+void standardize_zscores() {
+    std::vector<double> data = {4.0, 8.0, 6.0, 5.0, 3.0, 9.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= static_cast<double>(data.size());
+    double var = 0.0;
+    for (double d : data) var += (d - mean) * (d - mean);
+    var /= static_cast<double>(data.size());
+    double sd = var;
+    for (int i = 0; i < 30; ++i) sd = 0.5 * (sd + var / sd);
+    double max_abs_z = 0.0;
+    for (double d : data) {
+        double z = (d - mean) / sd;
+        double az = z < 0 ? -z : z;
+        if (az > max_abs_z) max_abs_z = az;
+    }
+    (void)max_abs_z;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -282,6 +313,8 @@ int main() {
     compute_luhn_mod10_sum_digits();
     longest_common_substring_dp();
     compute_lcm_of_range();
+    shift_letters_cumulative();
+    standardize_zscores();
     placid_fjord();
     sable_vale();
     brisk_grove();
