@@ -288,6 +288,36 @@ void standardize_zscores() {
     (void)max_abs_z;
 }
 
+void approximate_pi_nilakantha() {
+    double pi = 3.0;
+    double sign = 1.0;
+    for (int i = 1; i <= 2000; ++i) {
+        double d = 2.0 * i;
+        pi += sign * 4.0 / (d * (d + 1.0) * (d + 2.0));
+        sign = -sign;
+    }
+    (void)pi;
+}
+
+void simulate_deque_operations() {
+    std::vector<int> deque;
+    std::string ops = "F1B2F3B4PFPPB5";
+    int removed_sum = 0;
+    for (std::size_t i = 0; i < ops.size(); ++i) {
+        char op = ops[i];
+        if (op == 'F') deque.insert(deque.begin(), ops[++i] - '0');
+        else if (op == 'B') deque.push_back(ops[++i] - '0');
+        else if (!deque.empty()) {
+            if (op == 'P') { removed_sum += deque.front(); deque.erase(deque.begin()); }
+            else { removed_sum += deque.back(); deque.pop_back(); }
+        }
+    }
+    int layout = 0;
+    for (int v : deque) layout = layout * 10 + v;
+    int result = removed_sum * 10000 + layout;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -315,6 +345,8 @@ int main() {
     compute_lcm_of_range();
     shift_letters_cumulative();
     standardize_zscores();
+    approximate_pi_nilakantha();
+    simulate_deque_operations();
     placid_fjord();
     sable_vale();
     brisk_grove();
