@@ -349,6 +349,40 @@ void compute_determinant_three_by_three() {
     (void)result;
 }
 
+void test_segments_intersect() {
+    long long s[4][4] = {{0, 0, 4, 4}, {0, 4, 4, 0}, {5, 5, 6, 6}, {0, 0, 1, 0}};
+    int intersections = 0;
+    for (int i = 0; i < 4; ++i) {
+        for (int j = i + 1; j < 4; ++j) {
+            long long d1 = (s[i][2] - s[i][0]) * (s[j][1] - s[i][1]) - (s[i][3] - s[i][1]) * (s[j][0] - s[i][0]);
+            long long d2 = (s[i][2] - s[i][0]) * (s[j][3] - s[i][1]) - (s[i][3] - s[i][1]) * (s[j][2] - s[i][0]);
+            long long d3 = (s[j][2] - s[j][0]) * (s[i][1] - s[j][1]) - (s[j][3] - s[j][1]) * (s[i][0] - s[j][0]);
+            long long d4 = (s[j][2] - s[j][0]) * (s[i][3] - s[j][1]) - (s[j][3] - s[j][1]) * (s[i][2] - s[j][0]);
+            if (((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0)) && d1 != 0 && d2 != 0 && d3 != 0 && d4 != 0) {
+                ++intersections;
+            }
+        }
+    }
+    int result = intersections;
+    (void)result;
+}
+
+void compute_damm_check_digit() {
+    const int table[10][10] = {
+        {0, 3, 1, 7, 5, 9, 8, 6, 4, 2}, {7, 0, 9, 2, 1, 5, 4, 8, 6, 3},
+        {4, 2, 0, 6, 8, 7, 1, 3, 5, 9}, {1, 7, 5, 0, 9, 8, 3, 4, 2, 6},
+        {6, 1, 2, 3, 0, 4, 5, 9, 7, 8}, {3, 6, 7, 4, 2, 0, 9, 5, 8, 1},
+        {5, 8, 6, 9, 7, 2, 0, 1, 3, 4}, {8, 9, 4, 5, 3, 6, 2, 0, 1, 7},
+        {9, 4, 3, 8, 6, 1, 7, 2, 0, 5}, {2, 5, 8, 1, 4, 3, 6, 7, 9, 0}};
+    std::string digits = "572";
+    int interim = 0;
+    for (char ch : digits) {
+        interim = table[interim][ch - '0'];
+    }
+    int result = interim;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -380,6 +414,8 @@ int main() {
     simulate_deque_operations();
     measure_look_and_say_length();
     compute_determinant_three_by_three();
+    test_segments_intersect();
+    compute_damm_check_digit();
     placid_fjord();
     sable_vale();
     brisk_grove();
