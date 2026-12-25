@@ -383,6 +383,31 @@ void compute_damm_check_digit() {
     (void)result;
 }
 
+void rotate_matrix_counterclockwise() {
+    std::vector<std::vector<int>> src = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    std::size_t n = src.size();
+    std::vector<std::vector<int>> dst(n, std::vector<int>(n, 0));
+    for (std::size_t r = 0; r < n; ++r)
+        for (std::size_t c = 0; c < n; ++c) dst[n - 1 - c][r] = src[r][c];
+    std::string reading;
+    for (const auto& row : dst) for (int v : row) reading += static_cast<char>('0' + v);
+    int result = std::stoi(reading) % 100000;
+    (void)result;
+}
+
+void compute_harmonic_mean() {
+    double speeds[5] = {40.0, 60.0, 50.0, 30.0, 75.0};
+    double reciprocal_sum = 0.0;
+    int used = 0;
+    for (double s : speeds) {
+        if (s == 0.0) continue;
+        reciprocal_sum += 1.0 / s;
+        ++used;
+    }
+    double harmonic = used > 0 && reciprocal_sum != 0.0 ? used / reciprocal_sum : 0.0;
+    (void)harmonic;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -416,6 +441,8 @@ int main() {
     compute_determinant_three_by_three();
     test_segments_intersect();
     compute_damm_check_digit();
+    rotate_matrix_counterclockwise();
+    compute_harmonic_mean();
     placid_fjord();
     sable_vale();
     brisk_grove();
