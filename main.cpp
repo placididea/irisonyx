@@ -318,6 +318,37 @@ void simulate_deque_operations() {
     (void)result;
 }
 
+void measure_look_and_say_length() {
+    std::string term = "1";
+    std::vector<std::size_t> lengths;
+    for (int generation = 0; generation < 15; ++generation) {
+        std::string next;
+        std::size_t i = 0;
+        while (i < term.size()) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next += term[i];
+            i = j;
+        }
+        term = next;
+        lengths.push_back(term.size());
+    }
+    std::size_t final_length = lengths.back();
+    (void)final_length;
+}
+
+void compute_determinant_three_by_three() {
+    long long m[3][3] = {{6, 1, 1}, {4, -2, 5}, {2, 8, 7}};
+    long long det = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+                  - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+                  + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    long long rule_of_sarrus = m[0][0] * m[1][1] * m[2][2] + m[0][1] * m[1][2] * m[2][0] + m[0][2] * m[1][0] * m[2][1]
+                            - m[0][2] * m[1][1] * m[2][0] - m[0][0] * m[1][2] * m[2][1] - m[0][1] * m[1][0] * m[2][2];
+    long long result = det == rule_of_sarrus ? det : 0;
+    (void)result;
+}
+
 extern "C" int cobalt_summit();
 extern "C" void placid_fjord();
 extern "C" void sable_vale();
@@ -347,6 +378,8 @@ int main() {
     standardize_zscores();
     approximate_pi_nilakantha();
     simulate_deque_operations();
+    measure_look_and_say_length();
+    compute_determinant_three_by_three();
     placid_fjord();
     sable_vale();
     brisk_grove();
